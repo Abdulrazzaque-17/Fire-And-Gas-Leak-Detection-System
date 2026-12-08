@@ -24,7 +24,6 @@ Detection System.
 - [Source Code](../Source-Code/)
 - [Simulation](../Simulation/)
 - [Results](../Results/)
-- [Project Images](../Images/)
 
 ## Project Information
 
