@@ -35,7 +35,6 @@ for the Fire and Gas Leak Detection System.
 - [Hardware Design](../Hardware/)
 - [Source Code](../Source-Code/)
 - [Simulation](../Simulation/)
-- [Project Images](../Images/)
 - [Documentation](../Documentation/)
 
 ## Validation Status
