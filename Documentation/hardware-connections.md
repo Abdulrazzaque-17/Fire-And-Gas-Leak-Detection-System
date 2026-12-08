@@ -1,39 +1,42 @@
-# Hardware Connections and Verification Notes
+# Hardware Connections
 
-## Connections stated in the report
+## Firmware Pin Configuration
 
-The report's hardware-connections section lists:
+| Component | PIC18F4550 Pin | Direction |
+|---|---|---|
+| LCD RS | RB0 | Output |
+| LCD EN | RB1 | Output |
+| Flame Sensor | RB2 | Input |
+| MQ-2 Gas Sensor | RB3 | Input |
+| Buzzer | RB4 | Output |
+| Red LED | RB5 | Output |
+| Green LED | RB6 | Output |
+| LCD Data Lines | RD0-RD7 | Output |
 
-| Module | Connection stated in report |
-|---|---|
-| MQ-2 sensor (analog) | AN0 / RA0 |
-| Flame sensor (digital) | RB0 |
-| Buzzer | RB1 |
-| 16×2 LCD | PORTD |
-| Supply | +5 V and GND |
-| Crystal oscillator | 20 MHz |
+## Microcontroller Configuration
 
-The report also says all grounds are common and mentions decoupling capacitors and pull-down resistors.
+- Microcontroller: PIC18F4550
+- Internal oscillator: 8 MHz
+- Sensor interface: Digital
+- LCD interface: 8-bit parallel
+- Flame detection logic: Active LOW (assumed)
+- Gas detection logic: Active HIGH (assumed)
 
-## Conflicts within the report
+## Circuit Diagram
 
-The Embedded C snippet later in the report defines:
+![Circuit Diagram](../Hardware/Circuit-Diagram/Circuit-Diagram.png)
 
-| Signal | Pin in code snippet |
-|---|---|
-| Flame sensor | RB3 |
-| Gas sensor | RB2 |
-| Buzzer | RB0 |
-| LCD | PORTD |
+## Verification Status
 
-It also sets `_XTAL_FREQ` to 8 MHz and contains PLL comments referring to an 8 MHz crystal, whereas the hardware section says 20 MHz.
+The pin configuration above represents the
+updated firmware.
 
-The code snippet configures all pins as digital and reads the gas sensor from a digital port bit, which does not match the hardware section's analog MQ-2 connection to AN0.
+The original report schematic may differ
+from the updated firmware pin configuration.
 
-## Required action
+Physical connections, sensor polarity and
+hardware compatibility require verification.
 
-Do not choose one mapping by guesswork. Compare the actual Proteus schematic, physical wiring, and complete firmware. Then update this document with the verified pin map, oscillator frequency, sensor output type/polarity, and alarm logic.
+## Source Code
 
-## Safety note
-
-Verify power, pin mapping, current limits, and sensor behavior before energizing hardware. This academic prototype is not a substitute for certified fire/gas detection equipment.
+[View Firmware](../Source-Code/main.c)
