@@ -1,6 +1,6 @@
 # Components List
 
-## Hardware Requirements
+## Hardware Requirementshttps://github.com/Abdulrazzaque-17/Fire-And-Gas-Leak-Detection-System/edit/main/Documentation/components-list
 
 | Component | Specification | Purpose |
 |---|---|---|
