@@ -1,106 +1,287 @@
 # Fire and Gas Leak Detection System
 
-A microcontroller-based fire and combustible-gas monitoring project described in the MES project report for the 2025–26 academic year.
+![Embedded C](https://img.shields.io/badge/Language-Embedded%20C-blue)
+![PIC18F4550](https://img.shields.io/badge/MCU-PIC18F4550-red)
+![MPLAB X](https://img.shields.io/badge/IDE-MPLAB%20X-orange)
+![Proteus](https://img.shields.io/badge/Simulation-Proteus-purple)
+![Status](https://img.shields.io/badge/Status-Academic%20Prototype-yellow)
+![SDG](https://img.shields.io/badge/SDG-9-orange)
 
-The reported design uses a **PIC18F4550**, an **MQ-2 gas sensor**, an **IR flame sensor**, a **buzzer**, LED indicators, and an optional **16×2 LCD** to provide local visual and audible warnings.
+## Project Overview
 
-> **Important:** This repository is a documentation starter pack based on the submitted project report. The firmware, Proteus project, and original diagrams have not yet been supplied as separate files. Hardware pin assignments and clock settings in the report are inconsistent between sections; verify them against the actual working circuit and source code before building or testing.
+The Fire and Gas Leak Detection System is a
+microcontroller-based embedded monitoring prototype
+designed to detect combustible gas and flame
+indications using the PIC18F4550 microcontroller.
 
-## Project objectives
+The system integrates an MQ-2 gas sensor and an
+IR flame sensor with an LCD, buzzer and LED
+indicators to provide status information and
+warning alerts.
 
-- Detect combustible gas/smoke using the MQ-2 sensor.
-- Detect flame using an IR flame sensor.
-- Process sensor states with the PIC18F4550.
-- Activate audible/visual alerts when a hazard is detected.
-- Display status/warning messages on a 16×2 LCD (as described in the report).
+The project demonstrates embedded programming,
+sensor interfacing, digital I/O, hardware design
+and detection logic.
 
-## Reported hardware
+## Key Features
 
-| Component | Purpose |
+- Continuous sensor monitoring
+- Combustible gas detection
+- Infrared flame detection
+- Independent sensor status indication
+- Automatic buzzer activation
+- Red and green LED indication
+- 16x2 LCD status display
+- Four operating conditions
+- State-based LCD refresh
+- Automatic return to normal indication
+- Low-cost embedded architecture
+
+## Technology Stack
+
+| Technology | Description |
 |---|---|
-| PIC18F4550 | Main microcontroller |
-| MQ-2 gas sensor | Gas/smoke sensing |
-| IR flame sensor | Flame detection |
-| 16×2 LCD (HD44780-compatible) | Status and warning display |
-| 5 V active buzzer | Audible alert |
-| Red and green LEDs | Alert and normal indicators |
-| Regulated +5 V supply | Power |
+| Microcontroller | PIC18F4550 |
+| Programming Language | Embedded C |
+| Development Environment | MPLAB X IDE |
+| Compiler | MPLAB XC8 |
+| Simulation Software | Proteus 8 Professional |
+| Gas Sensor | MQ-2 |
+| Flame Sensor | IR Flame Sensor |
+| Display | 16x2 LCD |
+| Firmware Clock | 8 MHz internal oscillator |
+| Sensor Interface | Digital I/O |
 
-## Software and tools listed in the report
+## System Architecture
 
-- MPLAB X IDE
-- XC8 C compiler
-- Proteus 8 Professional
-- Embedded C
+### Block Diagram
 
-## How it works (report summary)
+![Block Diagram](Hardware/Block-Diagram/Block-Diagram.png)
 
-1. The MQ-2 and flame sensor are monitored continuously.
-2. The microcontroller evaluates the sensor outputs.
-3. On a detected gas or flame condition, the system is intended to activate an alarm and show a warning.
-4. When readings return to the normal state, the report says the system returns to safe mode.
+### Circuit Diagram
 
-The exact MQ-2 threshold, sensor output polarity, and final firmware behavior must be confirmed from the working code and calibration.
+![Circuit Diagram](Hardware/Circuit-Diagram/Circuit-Diagram.png)
 
-## Repository layout
+The diagrams are sourced from the original
+academic project report.
+
+The revised firmware pin assignments require
+verification against the original schematic.
+
+## Working Principle
+
+1. The PIC18F4550 initializes the system.
+2. The gas and flame sensor inputs are monitored.
+3. The microcontroller determines the detection state.
+4. The LCD displays individual sensor status.
+5. The buzzer and red LED indicate a warning state.
+6. The green LED indicates the normal state.
+7. The monitoring process repeats continuously.
+
+## System Flowchart
+
+```mermaid
+flowchart TD
+    A[Start] --> B[Initialize Microcontroller and LCD]
+    B --> C[Read Gas and Flame Sensors]
+    C --> D{Detection State}
+    D -->|Normal| E[Normal Status]
+    D -->|Gas| F[Gas Warning]
+    D -->|Flame| G[Flame Warning]
+    D -->|Both| H[Combined Warning]
+    F --> I[Activate Warning Outputs]
+    G --> I
+    H --> I
+    E --> J[Update LCD]
+    I --> J
+    J --> C
+```
+
+## Hardware Components
+
+| Component | Function |
+|---|---|
+| PIC18F4550 | Main processing and control |
+| MQ-2 Sensor | Gas and smoke detection |
+| IR Flame Sensor | Flame detection |
+| 16x2 LCD | Status display |
+| Buzzer | Audible warning |
+| Red LED | Warning indication |
+| Green LED | Normal indication |
+| Power Supply | Regulated DC supply |
+
+## Expected Operating Conditions
+
+| Condition | Flame Status | Gas Status | Buzzer | Red LED | Green LED |
+|---|---|---|---|---|---|
+| Normal | SAFE | SAFE | OFF | OFF | ON |
+| Gas Detected | SAFE | DETECTED | ON | ON | OFF |
+| Flame Detected | DETECTED | SAFE | ON | ON | OFF |
+| Both Detected | DETECTED | DETECTED | ON | ON | OFF |
+
+These are expected outputs derived from the
+revised firmware logic, not independently
+verified experimental results.
+
+## Reported Performance
+
+| Parameter | Reported Value |
+|---|---|
+| Gas Detection Range | 2-1000 ppm |
+| Flame Detection Range | Up to 80 cm |
+| Response Time | Below 2 seconds |
+| Accuracy | +/-5% |
+| Component Cost | INR 2320 |
+
+These values are taken from the original academic
+report. Independent measurement and calibration
+are pending.
+
+## Repository Structure
 
 ```text
 Fire-And-Gas-Leak-Detection-System/
-├── README.md
-├── .gitignore
-├── Source-Code/
-├── Hardware/
-│   ├── Block-Diagram/
-│   └── Circuit-Diagram/
-├── Simulation/
-│   └── Proteus-Files/
-├── Documentation/
-│   ├── project-report.pdf
-│   ├── technical-overview.md
-│   └── hardware-connections.md
-├── Images/
-│   └── Project-Photos/
-└── Results/
-    └── test-results.md
+|
+|-- Documentation/
+|-- Hardware/
+|   |-- Block-Diagram/
+|   |-- Circuit-Diagram/
+|-- Results/
+|-- Simulation/
+|-- Source-Code/
+|   |-- main.c
+|   |-- lcd.c
+|   |-- lcd.h
+|   |-- README.md
+|-- .gitignore
+|-- README.md
 ```
 
-## Getting started
+## Repository Navigation
 
-This repository does not yet contain the actual firmware or Proteus simulation project. Add the original project files to the matching folders:
+| Directory | Description |
+|---|---|
+| [Documentation](Documentation/) | Technical project documentation |
+| [Hardware](Hardware/) | Block diagram and circuit design |
+| [Source Code](Source-Code/) | Embedded C firmware |
+| [Simulation](Simulation/) | Proteus circuit documentation |
+| [Results](Results/) | Reported results and proposed test cases |
 
-- Firmware source (`.c`, `.h`) → `Source-Code/`
-- Circuit/block diagrams → `Hardware/`
-- Proteus project and required libraries → `Simulation/Proteus-Files/`
-- Actual photos/screenshots → `Images/`
-- Verified test observations → `Results/`
+## Source Code
 
-Once the source files are added, open the project in MPLAB X IDE, select the correct PIC18F4550 device and XC8 toolchain, and confirm the oscillator and configuration bits against the actual circuit before compiling.
+- [Main Program](Source-Code/main.c)
+- [LCD Driver](Source-Code/lcd.c)
+- [LCD Header](Source-Code/lcd.h)
 
-## Reported test observations
+## Technical Documentation
 
-The report includes example conditions for normal operation, gas leakage, flame detection, and simultaneous gas/flame detection. These are transcribed as report claims, not independently reproduced test results. See [Results/test-results.md](Results/test-results.md).
+- [Technical Overview](Documentation/technical-overview.md)
+- [Working Principle](Documentation/working-principle.md)
+- [Hardware Connections](Documentation/hardware-connections.md)
+- [Components List](Documentation/components-list.md)
+- [Software Design](Documentation/software-design.md)
+- [Installation Guide](Documentation/installation-guide.md)
+- [Troubleshooting](Documentation/troubleshooting.md)
+- [Future Scope](Documentation/future-scope.md)
 
-## Known items to verify before publishing a final technical release
+## Getting Started
 
-1. **Pin mapping conflict:** the hardware-connections section lists MQ-2 analog output at RA0/AN0, flame sensor at RB0, and buzzer at RB1. The code snippet instead defines gas at RB2, flame at RB3, and buzzer at RB0.
-2. **Clock conflict:** the hardware section specifies a 20 MHz crystal, while the code snippet sets `_XTAL_FREQ` to 8 MHz and includes PLL configuration comments for an 8 MHz crystal.
-3. **Gas sensing method:** the hardware section describes an analog MQ-2 output at AN0; the code snippet shown in the report reads a digital port bit and disables analog inputs. Confirm which method the actual circuit uses.
-4. **Alarm behavior:** the report's code snippet activates the buzzer for flame but comments out the gas-triggered buzzer line. Confirm intended behavior.
-5. **Safety:** this is an academic prototype description, not a certified life-safety device. Do not rely on it as the sole fire or gas safety system.
+Clone the repository:
 
-## Team
+```bash
+git clone https://github.com/Abdulrazzaque-17/Fire-And-Gas-Leak-Detection-System.git
+```
 
+Refer to the installation guide for information
+about the development environment and firmware.
+
+The compiled HEX file and original Proteus project
+are not currently included.
+
+## Technical Skills Demonstrated
+
+- Embedded C Programming
+- PIC Microcontroller Programming
+- Digital Input/Output
+- Sensor Interfacing
+- LCD Driver Development
+- Embedded Detection Logic
+- Circuit Design Documentation
+- Firmware Debugging
+- System Test Planning
+- Git and GitHub
+- Technical Documentation
+
+## Potential Applications
+
+The project explores embedded sensing concepts
+relevant to:
+
+- Residential safety monitoring
+- Industrial monitoring
+- Laboratory monitoring
+- Smart building systems
+- Embedded automation
+
+Real-world deployment requires professional
+engineering validation and certification.
+
+## Future Scope
+
+- IoT-based remote monitoring
+- GSM warning notifications
+- Mobile application integration
+- Temperature monitoring
+- Battery backup
+- Sensor calibration
+- Data logging
+- PCB integration
+- Multi-zone monitoring
+
+## Sustainable Development Goal
+
+### SDG 9 - Industry, Innovation and Infrastructure
+
+The project explores affordable embedded
+monitoring technology and its potential
+contribution to innovative safety systems.
+
+## Project Information
+
+| Parameter | Details |
+|---|---|
+| Project Type | Academic Embedded Systems Project |
+| Department | Electronics and Telecommunication Engineering |
+| Institution | AISSMS Institute of Information Technology, Pune |
+| Academic Year | 2025-26 |
+| Domain | Embedded Systems |
+| Course | Microcontroller and Embedded Systems |
+
+## Project Team
+
+- Abdul Razzaque
 - Yash Bhujbal
 - Sanket Chavan
-- Abdul Razzaque
 
-Academic context stated in the report: Microcontroller and Embedded Systems activity-based project, Electronics and Telecommunication Engineering, academic year 2025–26, under the guidance of Dr. M. S. Koban.
+### Project Guide
 
-## References
+Dr. M. S. Koban
 
-The project report lists:
-- PIC18F4550 datasheet, Microchip Technology Inc.
-- MQ-2 gas sensor datasheet, Hanwei Electronics.
-- Additional literature references as cited in the submitted report.
+## Current Project Status
 
-For exact source details, consult the included project report.
+- [x] Hardware design documentation
+- [x] Embedded C source code
+- [x] LCD driver implementation
+- [x] Firmware revision
+- [x] Technical documentation
+- [x] Proposed functional test cases
+- [ ] XC8 compilation verification
+- [ ] Proteus simulation validation
+- [ ] Hardware performance validation
+
+## Disclaimer
+
+This project is an academic embedded systems
+prototype. It is not a certified fire or gas
+detection device and must not replace approved
+safety equipment.
